@@ -36,6 +36,12 @@ jobs:
   # below and replace the echo with the repo's build steps. Pick the runs-on line for
   # the right computer (GitHub self-hosted runners SOP). To publish to the -Updates
   # repo, get the key with `owner` and `repositories` set to include it.
+  # Name the app with spaces, the same on every system. Only the download file
+  # carries the version, with hyphens (GitHub turns spaces into dots):
+  # App-Name-V1.5.0.exe and App-Name-V1.5.0.dmg. Windows gets a per-user installer
+  # with a fixed identity; Mac gets a .dmg to drag to Applications. The update
+  # button installs over the old version. See the Versioning and releases SOP,
+  # "Apps people download".
   # Docker apps and documentation repos: leave this as it is.
   #
   # build:

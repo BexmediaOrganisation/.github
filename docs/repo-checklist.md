@@ -43,6 +43,7 @@ From [Versioning and releases](https://bexmediastudio.monday.com/docs/1843879458
 - [ ] The secret `RELEASE_BOT_PRIVATE_KEY` exists. Check only that it is there, never its value.
 - [ ] The Release workflow passes no `port` or `app-id` to the notify job and doesn't use `vars.NOTIFY_PORT` or `vars.RELEASE_BOT_APP_ID`: copy the notify and release-please jobs from the current template. Once that's done, the repo variables `NOTIFY_PORT` and `RELEASE_BOT_APP_ID` can be deleted (a person does this).
 - [ ] Web apps only: a dev site and a live site are set up (Step 1B), and the app shows its version number.
+- [ ] Apps people download only: same app name with spaces on Windows and Mac, no version in it. Download files named `App-Name-V1.5.0.exe` and `.dmg`. Windows has an installer with a fixed identity and a Start menu entry. The update button installs the newest version. If missing, report it for a person: it needs a ticket.
 
 ## Matt Pocock's skills
 
