@@ -6,9 +6,9 @@ Each item names the SOP it comes from. If an item and its SOP disagree, the SOP 
 
 ## How to run it
 
-1. Read each SOP named below (see [CLAUDE.md](../CLAUDE.md) for how).
+1. Get the version you are checking against: `gh api repos/BexmediaOrganisation/.github/commits/main --jq .sha`. Then read each SOP named below (see [CLAUDE.md](../CLAUDE.md) for how).
 2. Check every item, and report each one as **pass**, **fail** or **not applicable**, with a short reason for anything that isn't a pass.
-3. Fix the failures you can on one branch named `chore/bexmedia-standards`, in one pull request titled `chore: bring repo up to bexmedia standards`, following Commits and pull requests.
+3. Fix the failures you can on one branch named `chore/bexmedia-standards`, in one pull request titled `chore: bring repo up to bexmedia standards`, following Commits and pull requests. In the same pull request, save the version from step 1 as the only line in `.github/bexmedia-standards`. Agents compare it with the latest version to see when the repo is behind.
 4. End the report with a list of what only a person can do.
 
 Never change repo settings, secrets or variables yourself, and never commit straight to main. Never invent a change to a doc you can't check against the code: ask instead.
@@ -29,6 +29,7 @@ If any of these fail, the fix is to re-run the setup script (Starting a new repo
 From [Starting a new repo](https://bexmediastudio.monday.com/docs/18439133662), Step 2A part C. The templates are in this repo's `templates` folder.
 
 - [ ] `CLAUDE.md` is at the repo root, has the *Bexmedia standards* section at the top, and `AGENTS.md` points to it. Older repos may keep it in `.claude/CLAUDE.md`: move it to the root with `git mv`, fix its relative links, and remove any copy the setup script added, so there is only one.
+- [ ] `.github/bexmedia-standards` exists and holds the version this check was done against.
 - [ ] `.gitignore` includes every line of the template's `.gitignore`.
 - [ ] `release-please-config.json` and `.release-please-manifest.json` exist, and the manifest's version matches the repo's latest version tag.
 - [ ] If the release type isn't `simple` (for example `node`, because `package.json` has its own version), the config sets `"include-component-in-tag": false`. Without it, release-please looks for tags named like `name-v1.2.0`, misses the existing `vX.Y.Z` tags, and its first release PR lists every commit since the repo began. The version file (for example `package.json`) matches the manifest.

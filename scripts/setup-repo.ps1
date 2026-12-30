@@ -203,6 +203,17 @@
                 }
             }
 
+            # New repos start with everything, so note which version of the standards that was.
+            # Agents compare it with the latest version to see when the repo is behind.
+            # Existing repos get theirs from the repo checklist, once they have been checked.
+            if (-not $Exists) {
+                $Version = git -C $Std rev-parse HEAD
+                $NoteDir = Join-Path $Repo '.github'
+                if (-not (Test-Path $NoteDir)) { New-Item -ItemType Directory -Path $NoteDir -Force | Out-Null }
+                Write-Text (Join-Path $NoteDir 'bexmedia-standards') "$Version`n"
+                Good 'Noted which version of the standards this repo has'
+            }
+
             git -C $Repo add -A
             $Changes = git -C $Repo status --porcelain
             if (-not $Changes) {
@@ -215,6 +226,10 @@
                 Good "Standard files committed to $Branch (the one time that's allowed)"
             }
             else {
+                # The repo checklist uses the same branch. Never overwrite its pull request.
+                $Other = gh pr list --repo $Full --head $FixBranch --state open --json title --jq '.[0].title'
+                if ($LASTEXITCODE -ne 0) { Fail 'Could not check for an open standards pull request.' }
+                if ($Other -and $Other -ne 'chore: add bexmedia standards') { $script:Stage = ''; Fail "A standards pull request is already open ($Other). Merge or close it, then run this again." }
                 git -C $Repo commit --quiet -m 'chore: add bexmedia standards'
                 # The branch belongs to this script, so if an earlier run left one, replace it.
                 git -C $Repo push --quiet --force -u origin $FixBranch
