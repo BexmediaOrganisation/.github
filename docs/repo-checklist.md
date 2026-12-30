@@ -52,6 +52,16 @@ From [Building with AI](https://bexmediastudio.monday.com/docs/18439287632), Ste
 - [ ] `docs/agents/issue-tracker.md` exists.
 - [ ] The glossary is `GLOSSARY.md` (or `GLOSSARY-MAP.md`), not `CONTEXT.md` (or `CONTEXT-MAP.md`), and `docs/agents/domain.md` names `GLOSSARY.md`.
 
+## Self-contained repo
+
+From [Keeping a repo self-contained](https://bexmediastudio.monday.com/docs/18445935517). Do the first item before anything else on this checklist, from the main chat, not a subagent.
+
+- [ ] Every folder in `git worktree list` is inside the repo. Move in any that aren't (Step 1).
+- [ ] `.gitignore` doesn't ignore the whole `.claude/` folder if the repo keeps shared files in it, such as skills or settings.
+- [ ] Vitest, Jest and ESLint skip `.claude/worktrees/` and `.tmp/`. In Jest, each path starts with `<rootDir>/`, or tests stop running inside worktrees.
+- [ ] Repos that use Docker: `.dockerignore` has `.claude/worktrees/` and `.tmp/`.
+- [ ] Builds and build caches go in ignored folders inside the repo.
+
 ## Pull requests and branches
 
 From [Commits and pull requests](https://bexmediastudio.monday.com/docs/18438793528).
