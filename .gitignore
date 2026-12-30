@@ -1,0 +1,3 @@
+# AI agents' worktrees and temp files
+.claude/worktrees/
+.tmp/
