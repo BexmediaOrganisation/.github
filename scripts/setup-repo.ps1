@@ -3,8 +3,8 @@
 # https://bexmediastudio.monday.com/docs/18439133662
 #
 # Windows (PowerShell):  irm https://raw.githubusercontent.com/BexmediaOrganisation/.github/main/scripts/setup-repo.ps1 | iex
-# Mac (Terminal): curl -fsSL https://raw.githubusercontent.com/BexmediaOrganisation/.github/main/scripts/setup-repo.sh | bash
-#   (setup-repo.sh installs PowerShell and the GitHub CLI if needed, then runs this script)
+# Mac or Linux (Terminal): curl -fsSL https://raw.githubusercontent.com/BexmediaOrganisation/.github/main/scripts/setup-repo.sh | bash
+#   (setup-repo.sh installs whatever is missing, then runs this script)
 
 & {
   try {
@@ -51,10 +51,10 @@
 
     # ---- 1. Check the tools ----
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-        Fail 'Git is not installed. Windows: winget install Git.Git   Mac: xcode-select --install   Then run this again.'
+        Fail 'Git is not installed. Windows: winget install Git.Git   Mac: xcode-select --install   Linux: use your package manager   Then run this again.'
     }
     if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
-        Fail 'The GitHub CLI is not installed. Windows: winget install GitHub.cli   Mac: brew install gh   Then run this again.'
+        Fail 'The GitHub CLI is not installed. Windows: winget install GitHub.cli   Mac: brew install gh   Linux: https://github.com/cli/cli/blob/trunk/docs/install_linux.md   Then run this again.'
     }
     Quietly { gh auth status }
     if ($LASTEXITCODE -ne 0) {
