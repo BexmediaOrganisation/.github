@@ -17,6 +17,10 @@ desktop.ini
 .idea/
 *.swp
 
+# AI agents' worktrees and temp files
+.claude/worktrees/
+.tmp/
+
 # Python
 __pycache__/
 *.py[cod]

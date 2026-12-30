@@ -45,6 +45,7 @@ From [Versioning and releases](https://bexmediastudio.monday.com/docs/1843879458
 - [ ] The Release workflow passes no `port` or `app-id` to the notify job and doesn't use `vars.NOTIFY_PORT` or `vars.RELEASE_BOT_APP_ID`: copy the notify and release-please jobs from the current template. Once that's done, the repo variables `NOTIFY_PORT` and `RELEASE_BOT_APP_ID` can be deleted (a person does this).
 - [ ] Web apps only: a dev site and a live site are set up (Step 1B), and the app shows its version number.
 - [ ] If the repo deploys outside GitHub Actions (for example a Cloud Build trigger), check the latest merge to main really deployed: look for the deploy's check on that commit. Older repos often deploy every push straight to live, which Step 1B replaces. Report anything that isn't deploying, or that changes live without a release, for a person to fix.
+- [ ] Apps people download only: same app name with spaces on Windows and Mac, no version in it. Download files named `App-Name-V1.5.0.exe` and `.dmg`. Windows has an installer with a fixed identity and a Start menu entry. The update button installs the newest version. If missing, report it for a person: it needs a ticket.
 
 ## Matt Pocock's skills
 
@@ -52,6 +53,16 @@ From [Building with AI](https://bexmediastudio.monday.com/docs/18439287632), Ste
 
 - [ ] `docs/agents/issue-tracker.md` exists.
 - [ ] The glossary is `GLOSSARY.md` (or `GLOSSARY-MAP.md`), not `CONTEXT.md` (or `CONTEXT-MAP.md`), and `docs/agents/domain.md` names `GLOSSARY.md`.
+
+## Self-contained repo
+
+From [Keeping a repo self-contained](https://bexmediastudio.monday.com/docs/18445935517). Do the first item before anything else on this checklist, from the main chat, not a subagent.
+
+- [ ] Every folder in `git worktree list` is inside the repo. Move in any that aren't (Step 1).
+- [ ] `.gitignore` doesn't ignore the whole `.claude/` folder if the repo keeps shared files in it, such as skills or settings.
+- [ ] Vitest, Jest and ESLint skip `.claude/worktrees/` and `.tmp/`. In Jest, each path starts with `<rootDir>/`, or tests stop running inside worktrees.
+- [ ] Repos that use Docker: `.dockerignore` has `.claude/worktrees/` and `.tmp/`.
+- [ ] Builds and build caches go in ignored folders inside the repo.
 
 ## Pull requests and branches
 

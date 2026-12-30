@@ -14,6 +14,7 @@ Most work follows [From idea to release](https://bexmediastudio.monday.com/docs/
 |---|---|
 | Starting a new repo | [Starting a new repo](https://bexmediastudio.monday.com/docs/18439133662) |
 | Changing code: branches, commits, pull requests | [Commits and pull requests](https://bexmediastudio.monday.com/docs/18438793528) |
+| Keeping worktrees, builds and temp files inside the repo, and clearing them up | [Keeping a repo self-contained](https://bexmediastudio.monday.com/docs/18445935517) |
 | Releasing a new version | [Versioning and releases](https://bexmediastudio.monday.com/docs/18438794583) |
 | Building with AI in Claude Code | [Building with AI](https://bexmediastudio.monday.com/docs/18439287632) |
 | Listing a tool in the App Store, or reporting a problem with one | [Adding an app to the Bexmedia App Store](https://bexmediastudio.monday.com/docs/18439313835) |
