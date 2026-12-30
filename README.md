@@ -33,19 +33,19 @@ The setup script does the Starting a new repo SOP for you, on a new repo or an e
 irm https://raw.githubusercontent.com/BexmediaOrganisation/.github/main/scripts/setup-repo.ps1 | iex
 ```
 
-**Mac** (open Terminal and paste):
+**Mac or Linux** (open Terminal and paste):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/BexmediaOrganisation/.github/main/scripts/setup-repo.sh | bash
 ```
 
-On Windows you need Git and the GitHub CLI (`winget install GitHub.cli`); the script tells you if either is missing. On a Mac, the launcher offers to install PowerShell and the GitHub CLI for you with Homebrew, then runs the same setup script. Either way, it logs you in to GitHub if needed.
+On Windows you need Git and the GitHub CLI (`winget install GitHub.cli`); the script tells you if either is missing. On a Mac or Linux, the launcher offers to install anything missing (such as PowerShell and the GitHub CLI), then runs the same setup script. If it can't install something on your version of Linux, it links to the instructions. Either way, it logs you in to GitHub if needed.
 
 ## What's in here
 
 - `CLAUDE.md` and `AGENTS.md`: the instructions AI coding tools read.
 - `templates/`: the standard files copied into every new repo (see Starting a new repo, Step 4).
-- `scripts/setup-repo.ps1`: the setup script above. `scripts/setup-repo.sh` is the Mac launcher for it.
+- `scripts/setup-repo.ps1`: the setup script above. `scripts/setup-repo.sh` is the Mac and Linux launcher for it.
 - `CONTRIBUTING.md`, `pull_request_template.md` and `ISSUE_TEMPLATE/`: defaults GitHub shows in every org repo that doesn't have its own.
 
 ## Keep this repo public and clean
