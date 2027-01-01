@@ -1,3 +1,6 @@
+# Computers
+.DS_Store
+
 # AI agents' worktrees and temp files
 .claude/worktrees/
 .tmp/
