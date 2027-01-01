@@ -116,6 +116,8 @@ jobs:
               if (!m) continue;
               for (const raw of m[1].split("\n")) {
                 const line = raw.replace(/^\s*(?:[-*+]|\d+\.)\s+/, "").trim();
+                // Claude Code ends descriptions with these, which puts them inside this section.
+                if (/^(🤖\s*)?generated with \[?claude code\b/iu.test(line) || /^co-authored-by:/i.test(line)) continue;
                 if (!line || /^(none|n\/a|nothing|no)\.?$/i.test(line) || /^(closes|fixes|resolves|refs)\b/i.test(line)) continue;
                 if (!notes.includes(line)) notes.push(line);
               }
