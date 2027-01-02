@@ -7,6 +7,7 @@
 # (the Team Notes) and sends the repo, version and notes to Notify. It runs on the
 # Mac mini and reaches Notify through nginx on 127.0.0.1 by its bexmedia.notify name,
 # so no repo needs to know Notify's port.
+# The run summary then says what Notify did, with a warning if the team wasn't told.
 # Re-running sends the same version tag, and Notify only ever emails a version once.
 #
 # Calling it (a job in the repo's own Release workflow):
@@ -151,3 +152,36 @@ jobs:
             });
             core.info(`Notify answered ${status}: ${text}`);
             if (status < 200 || status >= 300) throw new Error(`Notify answered ${status}`);
+
+            // Say what happened on the run page. A release nobody heard about warns, and stays green.
+            let answer;
+            try { answer = JSON.parse(text); } catch {}
+            const { result, reason, versions = [tag], warning } = answer || {};
+            const link = "http://bexmedia.notify/";
+            // A blank line after each, so two don't run together. Failing to write must not turn the run red.
+            const say = (line) => core.summary.addRaw(`${line}\n`, true).write().catch((e) => core.info(e.message));
+            const warn = async (title, detail) => {
+              core.warning(`${title}: ${detail} ${link}`);
+              await say(`⚠️ **${title}:** ${detail.replace("Notify?", "**Notify?**")} [Open Notify](${link})`);
+            };
+            const unticked = "because Notify? isn't ticked for this App";
+            if (result === "sent") {
+              // An older Notify doesn't list the versions: it only ever sends this one.
+              await say(`✅ **Sent:** Notify emailed ${new Intl.ListFormat("en-GB").format(versions)}.`);
+              if (warning) await warn("Check Notify", warning);
+            } else if (result === "held" && (!reason || reason === "notify-off")) {
+              await warn("The team wasn't told", `${tag} is held ${unticked}. Its Team Notes go out with the next update.`);
+            } else if (result === "held") {
+              await warn("The team wasn't told", `${tag} is held (reason: ${reason}).`);
+            } else if (result === "skipped" && reason === "notify-off") {
+              // Only an older Notify answers this, and it never sends the release later.
+              await warn("The team wasn't told", `No email was sent for ${tag} ${unticked}.`);
+            } else if (result === "skipped" && reason === "no-team-notes") {
+              await say(`ℹ️ **Nothing to tell:** ${tag} has no Team Notes, so no email was sent.`);
+            } else if (result === "ignored" && reason === "already-handled") {
+              await say(`ℹ️ **Nothing new:** Notify had already dealt with ${tag}, so it did nothing this time.`);
+            } else if (result === "ignored" && reason === "not-on-board") {
+              await say(`ℹ️ **No email:** this repo isn't on the App Store board, so Notify ignored ${tag}.`);
+            } else {
+              await warn("Check Notify", `Notify answered in a way this job doesn't know, so check whether the team was told about ${tag}.`);
+            }
